@@ -4,7 +4,7 @@ import { getDbPool } from "@/lib/db";
 export const runtime = "nodejs";
 
 type RegistrationBody = {
-  fullName?: unknown; email?: unknown; whatsappNumber?: unknown; age?: unknown;
+  igid?: unknown; ign?: unknown; fullName?: unknown; email?: unknown; whatsappNumber?: unknown; age?: unknown;
   gamingExperience?: unknown; selectedGame?: unknown; additionalInformation?: unknown; company?: unknown;
 };
 
@@ -53,23 +53,24 @@ export async function POST(request: Request) {
     const age = Number(body.age);
     const gamingExperience = cleanText(body.gamingExperience, 40);
     const selectedGame = cleanText(body.selectedGame, 60);
+    const additionalInformation = cleanText(body.additionalInformation, 2000);
 
-
-    if (fullName.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+    if (!igid || !ign || fullName.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
       whatsappNumber.length < 7 || whatsappNumber.length > 30 || !Number.isInteger(age) ||
       age < 1 || age > 120 || !gamingExperience || !selectedGame) {
       return NextResponse.json({ error: "Please check your details and complete all required fields." }, { status: 400 });
     }
 
     const result = await getDbPool().query(
-      "INSERT INTO members (full_name, email, whatsapp_number, age, gaming_experience, selected_game, additional_information) VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING member_id, registered_at",
-      [fullName, email, whatsappNumber, age, gamingExperience, selectedGame, additionalInformation || null],
+      "INSERT INTO members (igid, ign, full_name, email, whatsapp_number, age, gaming_experience, selected_game, additional_information) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING member_id, registered_at",
+      [igid, ign, fullName, email, whatsappNumber, age, gamingExperience, selectedGame, additionalInformation || null],
     );
     const row = result.rows[0] as { member_id: string; registered_at: Date };
     const emailStatus = await notifyOwner({
-      "Member ID": row.member_id, "Full name": fullName, "Email address": email,
-      "WhatsApp number": whatsappNumber, "Age": String(age), "Gaming experience": gamingExperience,
-      "Main game / category": selectedGame, "Additional information": additionalInformation || "Not provided",
+      "Member ID": row.member_id, "IGID": igid, "EXPERIENCE": gamingExperience,
+      "CATEGORY": selectedGame, "IGN": ign, "AGE": String(age), "MOBILE NU": whatsappNumber,
+      "FULL NU": fullName, "EMAIL": email,
+      "Additional information": additionalInformation || "Not provided",
       "Registration date": new Date(row.registered_at).toISOString(), "Membership status": "ACTIVE",
     });
     return NextResponse.json({
