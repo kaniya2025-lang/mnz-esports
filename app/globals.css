@@ -424,3 +424,49 @@ textarea { min-height:88px; }
 @media(max-width:600px) {
   .public-event-image { height:300px; }
 }
+
+
+/* Larger portrait treatment for Top Players cards. */
+.roster-section .managed-content-grid {
+  max-width:1240px;
+  gap:22px;
+}
+.roster-section .managed-content-card {
+  min-height:100%;
+  border-radius:14px;
+}
+.roster-section .managed-content-image.managed-content-photo {
+  height:320px;
+  min-height:320px;
+  padding:0;
+  overflow:hidden;
+  background:#101014;
+  align-items:stretch;
+  justify-content:stretch;
+}
+.roster-section .managed-content-photo img {
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  object-fit:cover;
+  object-position:center 18%;
+  transition:transform .5s ease;
+}
+.roster-section .managed-content-card:hover .managed-content-photo img {
+  transform:scale(1.045);
+}
+.roster-section .managed-content-copy {
+  min-height:180px;
+  padding:22px;
+}
+@media(max-width:1100px) {
+  .roster-section .managed-content-grid { max-width:800px; }
+  .roster-section .managed-content-image.managed-content-photo { height:340px; min-height:340px; }
+}
+@media(max-width:600px) {
+  .roster-section .managed-content-grid { max-width:390px; }
+  .roster-section .managed-content-image.managed-content-photo { height:390px; min-height:390px; }
+  .roster-section .managed-content-copy { min-height:160px; padding:20px; }
+}
