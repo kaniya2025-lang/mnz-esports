@@ -103,3 +103,8 @@ textarea { min-height:88px; }
 .event-admin-row p { margin:0; color:#a4abb5; font-size:11px; }
 @media(max-width:900px) { .public-events-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:600px) { .public-events-grid { grid-template-columns:1fr; gap:15px; } .public-event-image { height:180px; } .public-event-content { padding:19px; } .event-editor,.event-admin-list { padding:20px 16px; } .event-admin-row { align-items:flex-start; flex-direction:column; } .admin-heading-actions { width:100%; } .admin-heading-actions .button { flex:1; } .events-empty { padding:28px 18px; } .events-empty h3 { font-size:28px; } }
+
+/* MNZ emblem watermark is confined to the hero, before Upcoming Events */
+.home-hero::after { content:""; position:absolute; z-index:1; pointer-events:none; width:min(48vw,610px); aspect-ratio:1; right:27%; top:50%; transform:translate(50%,-50%); background:url('/mnz-esports-emblem.webp') center/contain no-repeat; opacity:.105; filter:grayscale(1); }
+.hero-content,.game-loop,.hero-scroll { z-index:2; }
+@media(max-width:800px) { .home-hero::after { width:min(72vw,420px); right:50%; top:37%; opacity:.085; } }
