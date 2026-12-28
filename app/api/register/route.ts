@@ -47,7 +47,9 @@ export async function POST(request: Request) {
   try {
     const body = await request.json() as RegistrationBody;
     if (cleanText(body.company, 120)) return NextResponse.json({ ok: true });
-    const igid = cleanText(body.igid, 80);\n    const ign = cleanText(body.ign, 80);\n    const fullName = cleanText(body.fullName, 100);
+    const igid = cleanText(body.igid, 80);
+    const ign = cleanText(body.ign, 80);
+    const fullName = cleanText(body.fullName, 100);
     const email = cleanText(body.email, 254).toLowerCase();
     const whatsappNumber = cleanText(body.whatsappNumber, 30);
     const age = Number(body.age);
