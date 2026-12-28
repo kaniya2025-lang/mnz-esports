@@ -30,9 +30,10 @@ export default function Home() {
           {heroVideo ? <video className="hero-video" autoPlay muted loop playsInline poster={gameScenes[0].image}><source src={heroVideo} /></video> : null}
           <div className="hero-video-shade" />
         </div>
+        <div className="hero-emblem-watermark" aria-hidden="true" />
         <div className="hero-content">
           <div className="eyebrow"><i /> SRI LANKAN ESPORTS COMMUNITY</div>
-          <div className="hero-title-wrap"><div className="hero-emblem-watermark" aria-hidden="true" /><h1>PLAY BOLD.<br /><span>RISE TOGETHER.</span></h1></div>
+          <div className="hero-title-wrap"><h1>PLAY BOLD.<br /><span>RISE TOGETHER.</span></h1></div>
           <p>More than a team. A home for players, creators and competitors who are ready to make every match count.</p>
           <div className="hero-actions"><Link className="button button-red" href="/register">JOIN THE COMMUNITY <span>↗</span></Link><a className="button button-ghost" href="#events">EXPLORE MNZ <span>↓</span></a></div>
           <div className="hero-foot"><span><b>01</b> COMPETE</span><span><b>02</b> CONNECT</span><span><b>03</b> LEVEL UP</span></div>
