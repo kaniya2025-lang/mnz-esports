@@ -1,4 +1,5 @@
 import Link from "next/link";
+import UpcomingEvents from "@/app/components/upcoming-events";
 
 const gameScenes = [
   { title: "COMPETITIVE ARENA", game: "ESPORTS", image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=85" },
@@ -42,10 +43,7 @@ export default function Home() {
         <div className="hero-scroll">SCROLL TO EXPLORE <span>↓</span></div>
       </section>
 
-      <section className="content-section events-section" id="events">
-        <div className="section-heading"><div><div className="eyebrow"><i /> WHAT'S NEXT</div><h2>UPCOMING <span>EVENTS.</span></h2></div><p>Every match is a chance to make a moment. Stay close for the next MNZ community event.</p></div>
-        <div className="event-feature"><div className="event-number">01</div><div className="event-copy"><span className="red-label">EVENT UPDATES</span><h3>THE NEXT BATTLE<br />STARTS HERE.</h3><p>Upcoming tournaments, community nights and special challenges will be announced here. Follow MNZ ESPORTS for updates.</p></div><div className="event-status"><span className="status-pulse" /> ANNOUNCEMENTS COMING SOON</div><div className="event-graphic">MNZ<span>.</span></div></div>
-      </section>
+      <UpcomingEvents />
 
       <section className="content-section roster-section" id="players">
         <div className="section-heading"><div><div className="eyebrow"><i /> THE ONES TO WATCH</div><h2>TOP <span>PLAYERS.</span></h2></div><p>Meet the players representing the MNZ spirit. Official player profiles and achievements will appear here.</p></div>
