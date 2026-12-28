@@ -606,3 +606,196 @@ textarea { min-height:88px; }
   }
   .collab-section .managed-content-copy { padding:24px; }
 }
+
+
+/* =========================================================
+   MNZ ESPORTS — responsive layout pass (mobile / tablet / desktop)
+   Keep the existing black, white and red visual identity.
+   ========================================================= */
+html, body {
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+}
+*, *::before, *::after { box-sizing:border-box; }
+img, video, iframe { max-width:100%; }
+.home-shell, .register-shell, .admin-shell { width:100%; min-width:0; }
+.home-shell > *, .register-shell > *, .admin-shell > * { min-width:0; }
+.site-header > *, .header-actions, .main-nav { min-width:0; }
+.content-section, .admin-content, .register-layout { min-width:0; }
+.public-events-grid, .managed-content-grid, .roster-section-inner { min-width:0; }
+.public-event-card, .managed-content-card, .roster-card { min-width:0; }
+.public-event-content h3, .managed-content-copy h3,
+.public-event-content p, .managed-content-copy p { overflow-wrap:anywhere; }
+.button { max-width:100%; white-space:normal; text-align:center; }
+.field-group input, .field-group select, .field-group textarea { min-width:0; }
+
+/* Large tablets and compact laptops */
+@media (max-width:1100px) {
+  .home-shell, .register-shell, .admin-shell { padding-left:4%; padding-right:4%; }
+  .content-section { padding-top:88px; padding-bottom:88px; }
+  .public-events-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .roster-section .managed-content-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .register-layout { grid-template-columns:minmax(0,1fr) minmax(360px, .95fr); gap:5%; }
+  .admin-content { padding-top:55px; padding-bottom:55px; }
+  .member-table { min-width:920px; }
+}
+
+/* Phones and tablets: navigation becomes a touch-friendly scroll row */
+@media (max-width:800px) {
+  .site-header {
+    height:auto;
+    min-height:75px;
+    padding:12px 0 9px;
+    flex-wrap:wrap;
+    row-gap:8px;
+  }
+  .site-header > .brand { order:1; }
+  .site-header > .header-actions { order:2; margin-left:auto; }
+  .site-header > .main-nav {
+    display:flex !important;
+    order:3;
+    width:100%;
+    max-width:100%;
+    gap:clamp(18px,5vw,34px);
+    justify-content:flex-start;
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding:9px 2px 5px;
+    white-space:nowrap;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .main-nav::-webkit-scrollbar { display:none; }
+  .main-nav a { flex:0 0 auto; font-size:9px; }
+  .site-header .nav-admin { display:none; }
+  .home-hero { min-height:760px; height:auto; max-height:none; }
+  .hero-content { width:100%; max-width:680px; }
+  .game-loop { left:4%; right:4%; width:auto; }
+  .section-heading { gap:16px; }
+  .section-heading > p { max-width:560px; }
+  .crew-section .managed-content-card,
+  .collab-section .managed-content-card { grid-template-columns:minmax(0,1fr) minmax(0,.9fr); }
+  .register-layout { grid-template-columns:minmax(0,1fr); gap:32px; }
+  .register-intro { max-width:720px; }
+  .register-form-wrap { max-width:680px; width:100%; margin:0 auto; }
+  .admin-heading { align-items:flex-start; }
+  .admin-heading-actions { justify-content:flex-start; }
+  .member-table-wrap { max-width:100%; }
+}
+
+/* Standard phones */
+@media (max-width:650px) {
+  .home-shell, .register-shell, .admin-shell { padding-left:17px; padding-right:17px; }
+  .site-header { gap:8px 10px; }
+  .brand { gap:8px; }
+  .brand-mark { width:32px; height:32px; }
+  .brand-mark b { font-size:21px; }
+  .brand-name { font-size:16px; letter-spacing:1px; }
+  .header-actions { gap:8px; }
+  .header-actions .button { min-height:36px; padding:0 10px; font-size:7px; letter-spacing:.7px; gap:7px; }
+  .main-nav { gap:22px; }
+  .main-nav a { font-size:8px; letter-spacing:1px; }
+  .home-hero {
+    min-height:730px;
+    margin:0 -17px;
+    padding:52px 17px 300px;
+  }
+  .home-hero h1 { font-size:clamp(58px,12.5vw,78px); line-height:.88; letter-spacing:-1px; }
+  .hero-emblem-watermark { width:min(54vw,210px); left:58%; top:58%; opacity:.22; }
+  .hero-content > p { max-width:100%; font-size:12px; line-height:1.8; }
+  .hero-actions { gap:9px; }
+  .hero-actions .button { min-height:44px; padding:0 13px; font-size:8px; gap:10px; }
+  .hero-foot { gap:clamp(10px,4vw,20px); flex-wrap:wrap; margin-top:32px; }
+  .hero-foot span { font-size:7px; letter-spacing:.8px; }
+  .game-loop { height:220px; bottom:25px; left:17px; right:17px; }
+  .game-scene { width:190px; height:175px; }
+  .content-section { padding:66px 0; }
+  .section-heading { margin-bottom:25px; }
+  .section-heading h2 { font-size:clamp(42px,10vw,55px); }
+  .section-heading > p { font-size:11px; line-height:1.7; }
+  .public-events-grid { grid-template-columns:minmax(0,1fr); gap:15px; }
+  .public-event-image { height:clamp(175px,55vw,235px); }
+  .public-event-content { padding:18px; }
+  .public-event-content h3 { font-size:25px; }
+  .public-event-content > p { font-size:12px; }
+  .roster-section .managed-content-grid { grid-template-columns:minmax(0,1fr); max-width:430px; gap:16px; }
+  .roster-section .managed-content-image.managed-content-photo { height:clamp(300px,100vw,390px); min-height:0; }
+  .roster-section .managed-content-copy { min-height:0; padding:18px; }
+  .crew-section .managed-content-card,
+  .collab-section .managed-content-card { grid-template-columns:minmax(0,1fr); min-height:0; }
+  .crew-section .managed-content-image.managed-content-photo,
+  .collab-section .managed-content-image.managed-content-photo {
+    height:auto;
+    min-height:0;
+    aspect-ratio:16 / 9;
+    border-right:0;
+    border-bottom:1px solid #ffffff18;
+  }
+  .crew-section .managed-content-copy,
+  .collab-section .managed-content-copy { padding:22px 20px; }
+  .crew-section .managed-content-copy h3,
+  .collab-section .managed-content-copy h3 { font-size:34px; }
+  .join-banner { margin:0 0 50px; padding:30px 22px; }
+  .join-banner h2 { font-size:clamp(42px,10vw,54px); }
+  .join-banner .button { margin-top:20px; }
+  .site-footer { min-height:0; padding:22px 0; flex-wrap:wrap; justify-content:center; text-align:center; }
+  .site-footer > * { max-width:100%; }
+  .register-layout { padding:38px 0; }
+  .register-intro h1 { font-size:clamp(62px,13vw,82px); }
+  .register-intro > p { font-size:12px; }
+  .register-points { gap:12px 18px; }
+  .form-card, .success-card { padding:23px 17px; }
+  .field-row { grid-template-columns:minmax(0,1fr); gap:14px; }
+  input, select, textarea { min-height:44px; font-size:14px; }
+  .field-group label { font-size:9px; }
+  .admin-content { padding:38px 0; }
+  .admin-heading { flex-direction:column; gap:18px; }
+  .admin-heading h1 { font-size:clamp(46px,10vw,60px); overflow-wrap:anywhere; }
+  .admin-heading-actions { display:grid; grid-template-columns:minmax(0,1fr); width:100%; }
+  .admin-heading-actions .button { width:100%; }
+  .admin-stats { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+  .admin-stats > div { min-width:0; padding:13px 9px; }
+  .admin-stats span { font-size:7px; letter-spacing:.6px; }
+  .admin-stats strong { font-size:29px; }
+  .member-tools { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .member-tools .button { grid-column:auto; width:100%; }
+  .member-table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .member-table { min-width:850px; }
+  .admin-login-wrap { min-height:65vh; }
+  .admin-login-card { width:100%; padding:27px 19px; }
+  .admin-login-card h1 { font-size:clamp(48px,11vw,64px); }
+  .event-editor, .event-admin-list { padding:20px 15px; }
+  .event-editor .field-row { grid-template-columns:minmax(0,1fr); }
+  .event-editor-heading { align-items:flex-start; flex-direction:column; gap:7px; }
+  .event-editor-actions { display:grid; grid-template-columns:minmax(0,1fr); }
+  .event-editor-actions .button { width:100%; }
+  .event-admin-row { align-items:flex-start; flex-direction:column; }
+  .event-row-actions { width:100%; }
+  .event-row-actions .button, .event-row-actions button { flex:1; }
+}
+
+/* Narrow phones (320–380px) */
+@media (max-width:380px) {
+  .home-shell, .register-shell, .admin-shell { padding-left:13px; padding-right:13px; }
+  .site-header > .header-actions { width:100%; margin-left:0; }
+  .header-actions .button { flex:1; }
+  .main-nav { gap:18px; }
+  .home-hero { margin-left:-13px; margin-right:-13px; padding-left:13px; padding-right:13px; }
+  .home-hero h1 { font-size:57px; }
+  .hero-actions { display:grid; grid-template-columns:minmax(0,1fr); }
+  .hero-actions .button { width:100%; }
+  .hero-foot { justify-content:space-between; gap:7px; }
+  .hero-foot span { font-size:6px; }
+  .game-loop { left:13px; right:13px; }
+  .section-heading h2 { font-size:42px; }
+  .admin-stats { grid-template-columns:minmax(0,1fr); }
+  .admin-stats > div { flex-direction:row; align-items:center; justify-content:space-between; }
+  .form-card h2, .success-card h2 { font-size:34px; }
+}
+
+/* Touch devices: remove hover-only movement and keep controls easy to tap */
+@media (hover:none) {
+  .button:hover, .public-event-card:hover, .managed-content-card:hover { transform:none; }
+  .button, .main-nav a, .text-link, .public-event-meta a { -webkit-tap-highlight-color:transparent; }
+}
