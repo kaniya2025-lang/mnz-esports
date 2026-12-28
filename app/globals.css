@@ -108,3 +108,27 @@ textarea { min-height:88px; }
 .home-hero::after { content:""; position:absolute; z-index:1; pointer-events:none; width:min(48vw,610px); aspect-ratio:1; right:27%; top:50%; transform:translate(50%,-50%); background:url('/mnz-esports-emblem.webp') center/contain no-repeat; opacity:.105; filter:grayscale(1); }
 .hero-content,.game-loop,.hero-scroll { z-index:2; }
 @media(max-width:800px) { .home-hero::after { width:min(72vw,420px); right:50%; top:37%; opacity:.085; } }
+
+/* Exact hero motto emblem and events video backdrop */
+.hero-title-wrap { position:relative; isolation:isolate; width:max-content; max-width:100%; }
+.hero-emblem-watermark { position:absolute; z-index:-1; width:clamp(270px,35vw,470px); aspect-ratio:1; left:50%; top:50%; transform:translate(-50%,-50%); background:url('/mnz-esports-emblem.webp') center/contain no-repeat; opacity:.105; filter:grayscale(1); pointer-events:none; }
+.hero-title-wrap h1 { position:relative; }
+.events-section { position:relative; isolation:isolate; overflow:hidden; }
+.events-video-layer { position:absolute; z-index:-1; inset:0; overflow:hidden; background:#08080a; }
+.events-video-layer video { width:100%; height:100%; object-fit:cover; opacity:.30; filter:grayscale(.35); }
+.events-video-overlay { position:absolute; inset:0; background:linear-gradient(90deg,#08080af2,#08080acb 55%,#08080ae8),linear-gradient(0deg,#08080a 0%,transparent 35%,#08080a88 100%); }
+.events-section-content { position:relative; }
+.managed-content-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; align-items:stretch; }
+.managed-content-card { overflow:hidden; display:flex; flex-direction:column; min-width:0; border:1px solid #ffffff1c; border-radius:12px; background:linear-gradient(145deg,#19191c,#0c0c0e); transition:transform .22s,border-color .22s; }
+.managed-content-card:hover { transform:translateY(-4px); border-color:#ef233c77; }
+.managed-content-image { height:230px; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 50% 40%,#50101c,#101013 68%); background-size:cover; background-position:center; border-bottom:1px solid #ffffff18; }
+.managed-content-placeholder span { color:#ef233c; font:850 76px 'Barlow Condensed',sans-serif; }
+.managed-content-placeholder img { max-width:70%; max-height:70%; object-fit:contain; }
+.managed-content-copy { display:flex; flex:1; flex-direction:column; align-items:flex-start; padding:23px; }
+.managed-content-copy h3 { margin:9px 0 5px; color:#f4f4f5; font:700 27px/1.1 'Barlow Condensed',sans-serif; }
+.managed-role { color:#ff5368; font-size:10px; letter-spacing:.6px; }
+.managed-content-copy p { margin:12px 0 18px; color:#b1b6bf; font-size:13px; line-height:1.8; }
+.managed-content-copy a { margin-top:auto; color:#ff5267; font-size:9px; letter-spacing:1px; }
+.admin-video-help { margin:0; color:#aeb4be; font-size:12px; line-height:1.7; }
+@media(max-width:900px){.managed-content-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:600px){.managed-content-grid{grid-template-columns:1fr;gap:16px}.managed-content-image{height:210px}.managed-content-copy{padding:19px}.hero-emblem-watermark{width:min(80vw,350px);opacity:.085}.events-video-layer video{opacity:.22}}
