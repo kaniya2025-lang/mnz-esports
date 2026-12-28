@@ -1,0 +1,6 @@
+import {NextResponse} from "next/server";
+import {getDbPool} from "@/lib/db";
+import {isAdminRequest} from "@/lib/admin-auth";
+export const runtime="nodejs";
+export async function GET(){try{const r=await getDbPool().query("SELECT setting_value FROM site_settings WHERE setting_key='events_background_video_url'");return NextResponse.json({eventsBackgroundVideoUrl:r.rows[0]?.setting_value||""});}catch(e){console.error(e);return NextResponse.json({eventsBackgroundVideoUrl:""});}}
+export async function PUT(req:Request){if(!isAdminRequest(req))return NextResponse.json({error:"Unauthorized"},{status:401});try{const b=await req.json() as {eventsBackgroundVideoUrl?:unknown};const url=typeof b.eventsBackgroundVideoUrl==="string"?b.eventsBackgroundVideoUrl.trim().slice(0,1000):"";if(url&&!/^https:\/\//i.test(url))return NextResponse.json({error:"Video URL must start with https://"},{status:400});await getDbPool().query("INSERT INTO site_settings(setting_key,setting_value,updated_at) VALUES('events_background_video_url',$1,NOW()) ON CONFLICT(setting_key) DO UPDATE SET setting_value=EXCLUDED.setting_value,updated_at=NOW()",[url]);return NextResponse.json({ok:true});}catch(e){console.error(e);return NextResponse.json({error:"Could not save video setting"},{status:500});}}
