@@ -22,7 +22,6 @@ export default function Home() {
         <nav className="main-nav" aria-label="Main navigation">
           <a href="#events">EVENTS</a><a href="#players">PLAYERS</a><a href="#crew">CREW</a><a href="#collabs">COLLABORATIONS</a>
         </nav>
-        <div className="header-actions"><Link className="button button-red button-small" href="/register">MEMBER REGISTRATION <span>↗</span></Link></div>
       </header>
 
       <section className="home-hero">
@@ -49,7 +48,7 @@ export default function Home() {
 
       <SiteShowcase />
 
-      <section className="join-banner"><div><div className="eyebrow"><i /> YOUR NEXT CHAPTER</div><h2>YOUR GAME.<br /><span>YOUR COMMUNITY.</span></h2></div><Link className="button button-red" href="/register">MEMBER REGISTRATION <span>↗</span></Link></section>
+      <section className="join-banner"><div><div className="eyebrow"><i /> YOUR NEXT CHAPTER</div><h2>YOUR GAME.<br /><span>YOUR COMMUNITY.</span></h2></div><Link className="button button-red" href="/register">JOIN THE COMMUNITY <span>↗</span></Link></section>
       <footer className="site-footer"><Brand /><span>© {new Date().getFullYear()} MNZ ESPORTS. ALL RIGHTS RESERVED.</span><span className="footer-motto"><i /> BUILT FOR THE PLAYERS</span></footer>
     </main>
   );
