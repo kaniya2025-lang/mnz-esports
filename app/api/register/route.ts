@@ -11,9 +11,8 @@ type RegistrationBody = {
 const cleanText = (value: unknown, maxLength: number) =>
   typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 
-const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (char) => ({
-  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-}[char] || char));
+const htmlEscapes: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (char) => htmlEscapes[char] || char);
 
 async function notifyOwner(member: Record<string, string>) {
   const apiKey = process.env.RESEND_API_KEY;
