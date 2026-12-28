@@ -47,13 +47,13 @@ export async function POST(request: Request) {
   try {
     const body = await request.json() as RegistrationBody;
     if (cleanText(body.company, 120)) return NextResponse.json({ ok: true });
-    const fullName = cleanText(body.fullName, 100);
+    const igid = cleanText(body.igid, 80);\n    const ign = cleanText(body.ign, 80);\n    const fullName = cleanText(body.fullName, 100);
     const email = cleanText(body.email, 254).toLowerCase();
     const whatsappNumber = cleanText(body.whatsappNumber, 30);
     const age = Number(body.age);
     const gamingExperience = cleanText(body.gamingExperience, 40);
     const selectedGame = cleanText(body.selectedGame, 60);
-    const additionalInformation = cleanText(body.additionalInformation, 1000);
+
 
     if (fullName.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
       whatsappNumber.length < 7 || whatsappNumber.length > 30 || !Number.isInteger(age) ||
