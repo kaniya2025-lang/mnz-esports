@@ -1234,21 +1234,25 @@ img, video, iframe { max-width:100%; }
 }
 
 
-/* Mobile-only hero logo placement and white logo treatment.
-   Desktop/tablet presentation remains unchanged. */
+/* Mobile-only logo refinement: white MNZ, keep ESPORTS red, center snake above hero title. */
 @media (max-width: 600px) {
   .site-header .brand-name,
-  .site-header .brand-name strong {
+  .site-footer .brand-name {
     color:#fff !important;
+  }
+  .site-header .brand-name strong,
+  .site-footer .brand-name strong {
+    color:#ef233c !important;
   }
   .home-hero {
     padding-top:48px;
   }
   .hero-emblem-watermark {
-    width:clamp(128px, 37vw, 158px);
+    width:clamp(132px, 38vw, 160px);
     height:auto;
     left:50%;
-    top:78px;
+    right:auto;
+    top:72px;
     transform:translateX(-50%);
     opacity:.58;
     filter:grayscale(1) brightness(1.65) contrast(1.12);
@@ -1260,8 +1264,8 @@ img, video, iframe { max-width:100%; }
 }
 @media (max-width: 390px) {
   .hero-emblem-watermark {
-    width:clamp(120px, 36vw, 142px);
-    top:76px;
+    width:clamp(124px, 37vw, 145px);
+    top:70px;
   }
   .home-hero h1 {
     margin-top:166px;
@@ -1269,8 +1273,8 @@ img, video, iframe { max-width:100%; }
 }
 @media (max-width: 340px) {
   .hero-emblem-watermark {
-    width:116px;
-    top:73px;
+    width:118px;
+    top:67px;
   }
   .home-hero h1 {
     margin-top:154px;
