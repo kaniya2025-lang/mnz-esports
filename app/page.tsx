@@ -60,7 +60,7 @@ export default function Home() {
 
       <section className="content-section collab-section" id="collabs">
         <div className="section-heading"><div><div className="eyebrow"><i /> STRONGER TOGETHER</div><h2>OUR <span>COLLABORATIONS.</span></h2></div><p>We believe great things happen when communities connect. Discover our partners and collaboration stories here.</p></div>
-        <div className="collab-panel"><div className="collab-symbol">MNZ <b>×</b> YOU</div><div><span className="red-label">PARTNERSHIPS & COMMUNITY</span><h3>LET'S BUILD<br />SOMETHING BIG.</h3><p>Collaboration features and partner introductions will be announced as partnerships are confirmed.</p></div><a className="button button-ghost" href="mailto:collaborations@mnzesports.com">COLLABORATE WITH US <span>↗</span></a></div>
+        <div className="collab-panel"><div className="collab-symbol">MNZ <b>×</b> YOU</div><div><span className="red-label">PARTNERSHIPS & COMMUNITY</span><h3>LET'S BUILD<br />SOMETHING BIG.</h3><p>Collaboration features and partner introductions will be announced as partnerships are confirmed.</p></div><a className="button button-ghost" href="#collabs">COLLABORATE WITH US <span>↗</span></a></div>
       </section>
 
       <section className="join-banner"><div><div className="eyebrow"><i /> YOUR NEXT CHAPTER</div><h2>YOUR GAME.<br /><span>YOUR COMMUNITY.</span></h2></div><Link className="button button-red" href="/register">MEMBER REGISTRATION <span>↗</span></Link></section>
