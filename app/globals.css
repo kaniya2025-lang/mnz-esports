@@ -109,7 +109,7 @@ textarea { min-height:88px; }
 
 /* Exact hero motto emblem and events video backdrop */
 .hero-title-wrap { position:relative; isolation:isolate; width:100%; max-width:100%; }
-.hero-emblem-watermark { position:absolute; z-index:-1; width:clamp(310px,39vw,510px); aspect-ratio:1; left:44%; top:50%; transform:translate(-50%,-50%); background-position:center center; background-size:contain; background-repeat:no-repeat; background-image:url('/WhatsApp%20Image%202026-12-28%20at%205.27.39%20PM.jpeg'); border-radius:50%; clip-path:circle(49% at 50% 50%); opacity:.24; filter:grayscale(1) contrast(1.2); mix-blend-mode:screen; pointer-events:none; }
+.hero-emblem-watermark { position:absolute; z-index:-1; width:clamp(310px,39vw,510px); aspect-ratio:1; left:50%; top:50%; transform:translate(-50%,-50%); background-position:center center; background-size:contain; background-repeat:no-repeat; background-image:url('/WhatsApp%20Image%202026-12-28%20at%205.27.39%20PM.jpeg'); border-radius:50%; clip-path:circle(49% at 50% 50%); opacity:.24; filter:grayscale(1) contrast(1.2); mix-blend-mode:screen; pointer-events:none; }
 .hero-title-wrap h1 { position:relative; }
 .events-section { position:relative; isolation:isolate; overflow:hidden; }
 .events-video-layer { position:absolute; z-index:-1; inset:0; overflow:hidden; background:#08080a; }
