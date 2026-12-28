@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
 type Member = {
-  member_id: string; full_name: string; email: string; whatsapp_number: string;
+  member_id: string; igid: string; ign: string; full_name: string; email: string; whatsapp_number: string;
   age: number; gaming_experience: string; selected_game: string; additional_information: string | null;
   registered_at: string; membership_status: "ACTIVE" | "CANCELLED";
 };
