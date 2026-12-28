@@ -380,3 +380,47 @@ textarea { min-height:88px; }
     min-height:100px;
   }
 }
+
+
+/* Larger, reliable artwork area for Upcoming Events cards. */
+.public-events-grid { align-items:stretch; }
+.public-event-card { min-height:100%; }
+.public-event-image {
+  position:relative;
+  height:260px;
+  flex-shrink:0;
+  overflow:hidden;
+  display:block;
+  background:#111114;
+  border-bottom:1px solid #ffffff20;
+}
+.public-event-image img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 28%;
+  transition:transform .45s ease;
+}
+.public-event-card:hover .public-event-image img { transform:scale(1.045); }
+.public-event-image-shade {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(0deg,rgba(5,5,7,.78),transparent 42%,rgba(5,5,7,.08));
+}
+.public-event-image-mark {
+  position:absolute;
+  left:14px;
+  bottom:12px;
+  color:#fff;
+  font:900 24px/1 'Barlow Condensed',sans-serif;
+  letter-spacing:1px;
+  text-shadow:0 2px 12px #000;
+}
+@media(max-width:1100px) {
+  .public-event-image { height:280px; }
+}
+@media(max-width:600px) {
+  .public-event-image { height:300px; }
+}
