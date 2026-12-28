@@ -1232,3 +1232,47 @@ img, video, iframe { max-width:100%; }
   html { scroll-behavior:auto; }
   *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
+
+
+/* Mobile-only hero logo placement and white logo treatment.
+   Desktop/tablet presentation remains unchanged. */
+@media (max-width: 600px) {
+  .site-header .brand-name,
+  .site-header .brand-name strong {
+    color:#fff !important;
+  }
+  .home-hero {
+    padding-top:48px;
+  }
+  .hero-emblem-watermark {
+    width:clamp(128px, 37vw, 158px);
+    height:auto;
+    left:50%;
+    top:78px;
+    transform:translateX(-50%);
+    opacity:.58;
+    filter:grayscale(1) brightness(1.65) contrast(1.12);
+    mix-blend-mode:screen;
+  }
+  .home-hero h1 {
+    margin-top:180px;
+  }
+}
+@media (max-width: 390px) {
+  .hero-emblem-watermark {
+    width:clamp(120px, 36vw, 142px);
+    top:76px;
+  }
+  .home-hero h1 {
+    margin-top:166px;
+  }
+}
+@media (max-width: 340px) {
+  .hero-emblem-watermark {
+    width:116px;
+    top:73px;
+  }
+  .home-hero h1 {
+    margin-top:154px;
+  }
+}
