@@ -2,8 +2,9 @@
 import Link from "next/link";
 import {useCallback,useEffect,useState} from "react";
 type Item={id:number;kind:"PLAYER"|"CREW"|"COLLABORATION";name:string;role:string|null;game_category:string|null;description:string;image_url:string|null;logo_url:string|null;website_url:string|null;status:"PUBLISHED"|"DRAFT";display_order:number};
-const blank={kind:"PLAYER" as const,name:"",role:"",gameCategory:"",description:"",imageUrl:"",logoUrl:"",websiteUrl:"",status:"PUBLISHED",displayOrder:"0"};
-export default function ContentManager(){const [items,setItems]=useState<Item[]>([]),[form,setForm]=useState(blank),[editId,setEditId]=useState<number|null>(null),[video,setVideo]=useState(""),[logged,setLogged]=useState(false),[password,setPassword]=useState(""),[error,setError]=useState(""),[busy,setBusy]=useState(false);
+type FormState={kind:"PLAYER"|"CREW"|"COLLABORATION";name:string;role:string;gameCategory:string;description:string;imageUrl:string;logoUrl:string;websiteUrl:string;status:"PUBLISHED"|"DRAFT";displayOrder:string};
+const blank:FormState={kind:"PLAYER",name:"",role:"",gameCategory:"",description:"",imageUrl:"",logoUrl:"",websiteUrl:"",status:"PUBLISHED",displayOrder:"0"};
+export default function ContentManager(){const [items,setItems]=useState<Item[]>([]),[form,setForm]=useState<FormState>(blank),[editId,setEditId]=useState<number|null>(null),[video,setVideo]=useState(""),[logged,setLogged]=useState(false),[password,setPassword]=useState(""),[error,setError]=useState(""),[busy,setBusy]=useState(false);
  const load=useCallback(async()=>{const [a,s]=await Promise.all([fetch("/api/admin/site-content"),fetch("/api/site-settings")]);const ad=await a.json(),sd=await s.json();if(!a.ok)throw new Error(ad.error||"Could not load content");setItems(ad.items);setVideo(sd.eventsBackgroundVideoUrl||"");setLogged(true);},[]);
  useEffect(()=>{load().catch(()=>setLogged(false));},[load]);
  async function login(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");try{const r=await fetch("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password})});const d=await r.json();if(!r.ok)throw new Error(d.error);setPassword("");await load();}catch(x){setError(x instanceof Error?x.message:"Login failed");}finally{setBusy(false);}}
