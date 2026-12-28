@@ -4,8 +4,109 @@ import { FormEvent, useState } from "react";
 
 type RegistrationSuccess = {
   memberId: string;
+  fullName: string;
+  selectedGame: string;
   registeredAt?: string;
 };
+
+function downloadMemberCard(member: RegistrationSuccess) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1200;
+  canvas.height = 700;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const background = ctx.createLinearGradient(0, 0, 1200, 700);
+  background.addColorStop(0, "#080808");
+  background.addColorStop(0.58, "#171719");
+  background.addColorStop(1, "#310812");
+  ctx.fillStyle = background;
+  ctx.fillRect(0, 0, 1200, 700);
+
+  ctx.save();
+  ctx.globalAlpha = 0.13;
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 1;
+  for (let x = 0; x < 1200; x += 48) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 700); ctx.stroke();
+  }
+  for (let y = 0; y < 700; y += 48) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1200, y); ctx.stroke();
+  }
+  ctx.restore();
+
+  const glow = ctx.createRadialGradient(1050, 90, 20, 1050, 90, 520);
+  glow.addColorStop(0, "rgba(239,35,60,.48)");
+  glow.addColorStop(1, "rgba(239,35,60,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(500, 0, 700, 600);
+
+  ctx.fillStyle = "#ef233c";
+  ctx.fillRect(0, 0, 1200, 14);
+  ctx.fillRect(0, 14, 18, 686);
+
+  ctx.save();
+  ctx.translate(1000, 620);
+  ctx.rotate(-0.22);
+  ctx.fillStyle = "rgba(255,255,255,.035)";
+  ctx.font = "900 250px Arial";
+  ctx.fillText("MNZ", 0, 0);
+  ctx.restore();
+
+  ctx.fillStyle = "#ef233c";
+  ctx.fillRect(76, 76, 68, 68);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "900 52px Arial";
+  ctx.fillText("M", 91, 128);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "800 34px Arial";
+  ctx.fillText("MNZ", 164, 111);
+  ctx.fillStyle = "#ef233c";
+  ctx.fillText("ESPORTS", 258, 111);
+  ctx.fillStyle = "rgba(255,255,255,.55)";
+  ctx.font = "600 16px Arial";
+  ctx.letterSpacing = "5px";
+  ctx.fillText("OFFICIAL COMMUNITY MEMBER", 78, 205);
+
+  ctx.fillStyle = "rgba(255,255,255,.58)";
+  ctx.font = "700 17px Arial";
+  ctx.letterSpacing = "4px";
+  ctx.fillText("MEMBER NAME", 80, 290);
+  ctx.fillStyle = "#ffffff";
+  let nameSize = 58;
+  ctx.font = `800 ${nameSize}px Arial`;
+  const safeName = member.fullName.toUpperCase();
+  while (ctx.measureText(safeName).width > 1030 && nameSize > 30) {
+    nameSize -= 2;
+    ctx.font = `800 ${nameSize}px Arial`;
+  }
+  ctx.fillText(safeName, 80, 365);
+
+  ctx.fillStyle = "rgba(255,255,255,.58)";
+  ctx.font = "700 17px Arial";
+  ctx.letterSpacing = "4px";
+  ctx.fillText("UNIQUE MEMBER ID", 80, 455);
+  ctx.fillStyle = "#ff4057";
+  ctx.font = "800 48px Arial";
+  ctx.letterSpacing = "2px";
+  ctx.fillText(member.memberId, 80, 520);
+
+  ctx.fillStyle = "rgba(255,255,255,.12)";
+  ctx.fillRect(80, 570, 1040, 1);
+  ctx.fillStyle = "rgba(255,255,255,.58)";
+  ctx.font = "700 16px Arial";
+  ctx.letterSpacing = "4px";
+  ctx.fillText("CATEGORY / MAIN GAME", 80, 625);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "800 27px Arial";
+  ctx.letterSpacing = "1px";
+  ctx.fillText(member.selectedGame.toUpperCase(), 390, 625);
+
+  const link = document.createElement("a");
+  link.download = `MNZ-Member-${member.memberId}.png`;
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+}
 
 const games = [
   "Valorant",
@@ -72,7 +173,12 @@ export default function Home() {
         throw new Error(result.error || "Something went wrong. Please try again.");
       }
 
-      setSuccess({ memberId: result.memberId, registeredAt: result.registeredAt });
+      setSuccess({
+        memberId: result.memberId,
+        fullName: String(payload.fullName),
+        selectedGame: String(payload.selectedGame),
+        registeredAt: result.registeredAt,
+      });
       form.reset();
     } catch (submissionError) {
       setError(
@@ -129,11 +235,28 @@ export default function Home() {
               <div className="form-kicker">REGISTRATION COMPLETE</div>
               <h2>YOU&apos;RE<br /><span>ON THE ROSTER.</span></h2>
               <p className="success-copy">Welcome to the MNZ ESPORTS community. Keep your Member ID safe.</p>
-              <div className="member-id-box">
-                <span>YOUR MEMBER ID</span>
-                <strong>{success.memberId}</strong>
-                <button type="button" className="copy-button" onClick={() => navigator.clipboard?.writeText(success.memberId)}>COPY ID</button>
+              <div className="member-card-preview">
+                <div className="member-card-topline">
+                  <div className="member-card-brand"><span className="member-card-mark">M</span><strong>MNZ <b>ESPORTS</b></strong></div>
+                  <span className="member-card-label">OFFICIAL MEMBER</span>
+                </div>
+                <div className="member-card-details">
+                  <span>MEMBER NAME</span>
+                  <strong className="member-card-name">{success.fullName}</strong>
+                  <span>UNIQUE MEMBER ID</span>
+                  <strong className="member-card-id">{success.memberId}</strong>
+                </div>
+                <div className="member-card-bottom">
+                  <span>CATEGORY / MAIN GAME</span>
+                  <strong>{success.selectedGame}</strong>
+                </div>
+                <div className="member-card-watermark">MNZ</div>
               </div>
+              <button className="submit-button download-card-button" onClick={() => downloadMemberCard(success)} type="button">
+                <span>DOWNLOAD MEMBER CARD · PNG</span>
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5v10m0 0 4-4m-4 4-4-4M3 15v2h14v-2" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </button>
+              <button type="button" className="copy-button copy-member-id" onClick={() => navigator.clipboard?.writeText(success.memberId)}>COPY MEMBER ID</button>
               <button className="submit-button secondary-button" onClick={() => setSuccess(null)} type="button">BACK TO HOME <ArrowIcon /></button>
             </section>
           ) : (
