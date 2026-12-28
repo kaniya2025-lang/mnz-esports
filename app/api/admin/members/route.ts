@@ -8,7 +8,7 @@ export async function GET(request: Request) {
   if (!isAdminRequest(request)) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   try {
     const result = await getDbPool().query(
-      "SELECT member_id, full_name, email, whatsapp_number, age, gaming_experience, selected_game, additional_information, registered_at, membership_status, status_updated_at FROM members ORDER BY registered_at DESC LIMIT 500",
+      "SELECT member_id, igid, ign, full_name, email, whatsapp_number, age, gaming_experience, selected_game, registered_at, membership_status, status_updated_at FROM members ORDER BY registered_at DESC LIMIT 500",
     );
     return NextResponse.json({ members: result.rows });
   } catch (error) {
