@@ -1,0 +1,9 @@
+"use client";
+import { useEffect,useState } from "react";
+type EventItem={id:number;title:string;game_category:string;description:string;event_date:string|null;registration_url:string|null;image_url:string|null};
+export default function UpcomingEvents(){
+ const [events,setEvents]=useState<EventItem[]>([]),[loading,setLoading]=useState(true);
+ useEffect(()=>{fetch("/api/events").then(r=>r.json()).then(d=>setEvents(Array.isArray(d.events)?d.events:[])).catch(()=>setEvents([])).finally(()=>setLoading(false));},[]);
+ return <section className="content-section events-section" id="events"><div className="section-heading"><div><div className="eyebrow"><i/> WHAT'S NEXT</div><h2>UPCOMING <span>EVENTS.</span></h2></div><p>Find your next match, tournament and community event hosted by MNZ ESPORTS.</p></div>
+ {loading?<div className="events-empty">Loading upcoming events...</div>:events.length===0?<div className="events-empty"><span className="red-label">STAY READY</span><h3>NEW EVENTS ARE ON THE WAY.</h3><p>Check back soon for upcoming tournaments and community activities.</p></div>:<div className="public-events-grid">{events.map(event=><article className="public-event-card" key={event.id}>{event.image_url?<div className="public-event-image" style={{backgroundImage:"linear-gradient(0deg,#09090bf0,transparent 80%),url("+event.image_url+")"}}/>:<div className="public-event-image public-event-placeholder"><span>MNZ</span><small>EVENT / {event.game_category.toUpperCase()}</small></div>}<div className="public-event-content"><span className="red-label">{event.game_category}</span><h3>{event.title}</h3><p>{event.description}</p><div className="public-event-meta">{event.event_date?<span>{new Date(event.event_date).toLocaleString()}</span>:<span>DATE TO BE ANNOUNCED</span>}{event.registration_url&&<a href={event.registration_url} target="_blank" rel="noreferrer">REGISTER ↗</a>}</div></div></article>)}</div>}</section>;
+}
