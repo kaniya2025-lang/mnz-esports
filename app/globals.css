@@ -17,3 +17,57 @@
 @media(max-width:1050px){.home-shell,.register-shell,.admin-shell{padding:0 4%}.main-nav{gap:13px}.main-nav a{font-size:8px}.game-loop{right:4%;width:29%}.hero-content{width:62%}.register-layout{gap:5%}}
 @media(max-width:800px){.site-header{height:75px}.main-nav,.nav-admin{display:none}.home-hero{height:auto;min-height:790px;margin:0 -4.3%;padding:70px 4% 330px;align-items:flex-start}.hero-content{width:100%}.home-hero h1{font-size:clamp(72px,13vw,110px)}.game-loop{top:auto;bottom:35px;left:4%;right:4%;width:auto;max-width:none;height:245px;border:1px solid #ffffff20}.game-loop-track{flex-direction:row;width:max-content;animation:gameHorizontal 24s linear infinite}.game-scene{width:220px;height:200px}.hero-scroll{display:none}@keyframes gameHorizontal{from{transform:translateX(0)}to{transform:translateX(-928px)}}.section-heading{align-items:flex-start;flex-direction:column}.event-feature{padding:35px 25px;gap:20px}.event-number{font-size:60px}.event-graphic{font-size:100px}.event-status{position:relative;right:auto;bottom:auto;align-self:flex-end;margin-left:auto}.crew-emblem{width:220px;height:220px}.crew-emblem-inner{width:160px;height:160px;font-size:55px}.crew-copy h2{font-size:60px}.collab-panel{flex-wrap:wrap}.register-layout{grid-template-columns:1fr;gap:38px;padding:50px 0}.register-intro h1{font-size:85px}.register-points{flex-direction:row;flex-wrap:wrap;gap:12px 20px;margin-top:25px}.admin-content{padding:45px 0}}
 @media(max-width:560px){.home-shell,.register-shell,.admin-shell{padding:0 18px}.header-actions .button{font-size:7px;gap:8px;padding:0 9px}.brand-name{font-size:17px}.brand-mark{width:33px;height:33px}.home-hero{min-height:760px;padding-top:58px}.home-hero h1{font-size:72px}.hero-content>p{font-size:12px}.hero-actions{flex-wrap:wrap}.hero-actions .button{min-height:46px}.hero-foot{gap:15px;margin-top:40px}.hero-foot span{font-size:7px}.content-section{padding:75px 0}.section-heading h2{font-size:53px}.event-feature{display:block;min-height:330px}.event-number{font-size:50px}.event-copy h3{font-size:40px}.event-status{margin-top:24px;font-size:7px}.roster-grid{grid-template-columns:1fr}.roster-art{height:220px}.crew-panel{padding:35px 25px}.crew-emblem{display:none}.crew-copy h2{font-size:56px}.collab-panel{padding:30px 23px}.collab-symbol{font-size:32px}.join-banner{margin:0 0 55px;padding:35px 25px;display:block}.join-banner h2{font-size:52px}.join-banner .button{margin-top:24px}.site-footer{flex-wrap:wrap;justify-content:center;padding:20px 0;text-align:center}.site-footer>.brand{width:100%;justify-content:center}.footer-motto{display:none}.register-layout{padding:35px 0}.register-intro h1{font-size:75px}.register-intro>p{font-size:12px}.register-points span{font-size:7px}.form-card,.success-card{padding:25px 19px}.field-row{gap:9px}.admin-login-card{padding:28px 22px}.admin-heading{align-items:flex-start;flex-direction:column}.admin-heading h1{font-size:54px}.admin-stats{gap:8px}.admin-stats>div{padding:14px 10px}.admin-stats strong{font-size:30px}.admin-stats span{font-size:7px}.member-tools{grid-template-columns:1fr 120px}.member-tools .button{grid-column:1/-1}.back-link{font-size:8px}}
+
+/* Readability and layout refinement */
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { font-family: Inter, "Segoe UI", Arial, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.home-shell,.register-shell,.admin-shell { color:#f1f1f3; }
+.main-nav a,.nav-admin,.back-link,.button,.hero-foot span,.eyebrow,.red-label,.game-loop-label,.game-scene span,.hero-scroll,.site-footer,.form-kicker,.field-group label,.member-card-label,.member-card-details>span,.member-card-bottom>span,.admin-stats span,.member-table th { font-weight:600; }
+.brand-name,.section-heading h2,.crew-copy h2,.join-banner h2,.home-hero h1,.register-intro h1,.admin-heading h1,.admin-login-card h1,.event-copy h3,.collab-panel h3,.roster-info h3,.form-card h2,.success-card h2 { font-weight:750; letter-spacing:-.35px; }
+.home-hero h1 { line-height:.9; }
+.hero-content>p,.register-intro>p,.section-heading>p,.event-copy p,.crew-copy p,.collab-panel p,.form-intro,.success-copy,.admin-heading p { font-size:14px; line-height:1.85; color:#b1b6bf; }
+.content-section { padding-top:100px; padding-bottom:100px; }
+.section-heading { margin-bottom:34px; }
+.section-heading h2 { line-height:.98; }
+.event-feature,.crew-panel,.collab-panel,.join-banner,.form-card,.success-card,.admin-login-card,.member-table-wrap,.roster-card { border-radius:12px; }
+.event-feature { padding:48px 52px; gap:34px; }
+.roster-grid { gap:22px; }
+.roster-card { overflow:hidden; transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease; }
+.roster-card:hover { transform:translateY(-5px); border-color:#ef233c65; box-shadow:0 18px 45px #0006; }
+.roster-art { height:260px; }
+.roster-info { padding:22px; }
+.roster-info h3 { font-size:22px; letter-spacing:.1px; }
+.profile-soon { border-radius:30px; padding:8px 11px; }
+.crew-panel { padding:58px 7%; }
+.collab-panel { padding:48px; }
+.join-banner { border-left-width:3px; }
+.button { font-weight:650; letter-spacing:1px; border-radius:5px; }
+input,select,textarea { font:400 13px/1.5 Inter,"Segoe UI",Arial,sans-serif; min-height:44px; border-radius:6px; }
+textarea { min-height:88px; }
+.field-group { gap:9px; }
+.field-group label { font-size:10px; letter-spacing:.8px; }
+.form-card,.success-card { padding:38px; }
+.form-card h2,.success-card h2 { font-size:42px; }
+.member-card-preview { border-radius:14px; }
+.admin-stats>div { border-radius:10px; }
+.member-table th { font-size:9px; }
+.member-table td { font-size:12px; }
+.member-table td small { font-size:10px; }
+.status-action { border-radius:5px; }
+@media(max-width:800px) {
+  .content-section { padding-top:76px; padding-bottom:76px; }
+  .section-heading>p,.hero-content>p,.register-intro>p { font-size:13px; }
+  .event-feature { padding:34px 26px; }
+  .roster-grid { gap:16px; }
+}
+@media(max-width:560px) {
+  .content-section { padding-top:62px; padding-bottom:62px; }
+  .section-heading { gap:16px; margin-bottom:26px; }
+  .section-heading h2 { font-size:49px; }
+  .event-feature,.crew-panel,.collab-panel { border-radius:10px; }
+  .roster-art { height:230px; }
+  .form-card,.success-card { padding:25px 20px; }
+  .field-group label { font-size:9px; }
+  input,select,textarea { font-size:13px; }
+}
