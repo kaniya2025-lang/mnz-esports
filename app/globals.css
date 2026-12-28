@@ -799,3 +799,156 @@ img, video, iframe { max-width:100%; }
   .button:hover, .public-event-card:hover, .managed-content-card:hover { transform:none; }
   .button, .main-nav a, .text-link, .public-event-meta a { -webkit-tap-highlight-color:transparent; }
 }
+
+
+/* OPPO A3 focused mobile tuning (360px CSS viewport; scales to nearby phones). */
+@media (max-width:390px) {
+  html, body {
+    width:100%;
+    min-width:0;
+    overflow-x:clip;
+  }
+  .home-shell, .register-shell, .admin-shell {
+    padding-left:14px;
+    padding-right:14px;
+  }
+  .site-header {
+    min-height:0;
+    height:auto;
+    padding:13px 0 10px;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;
+    column-gap:8px;
+    row-gap:11px;
+  }
+  .site-header > .brand {
+    min-width:0;
+    grid-column:1;
+    grid-row:1;
+  }
+  .brand-mark { width:30px; height:30px; }
+  .brand-mark b { font-size:20px; }
+  .brand-name { font-size:15px; letter-spacing:.7px; }
+  .site-header > .header-actions {
+    grid-column:2;
+    grid-row:1;
+    width:auto;
+    min-width:0;
+    margin:0;
+    justify-self:end;
+  }
+  .header-actions .button {
+    min-height:35px;
+    padding:0 9px;
+    font-size:6.5px;
+    letter-spacing:.45px;
+    gap:5px;
+    white-space:nowrap;
+  }
+  .site-header > .main-nav {
+    grid-column:1 / -1;
+    grid-row:2;
+    width:100%;
+    gap:20px;
+    padding:7px 1px 4px;
+    border-top:1px solid #ffffff12;
+  }
+  .main-nav a { font-size:8px; letter-spacing:.8px; }
+  .home-hero {
+    min-height:0;
+    height:auto;
+    max-height:none;
+    margin-left:-14px;
+    margin-right:-14px;
+    padding:47px 14px 270px;
+  }
+  .hero-content { width:100%; max-width:100%; padding-bottom:0; }
+  .eyebrow { font-size:7px; letter-spacing:1.45px; gap:7px; }
+  .eyebrow i { width:18px; }
+  .home-hero h1 {
+    margin:23px 0 19px;
+    font-size:clamp(53px, 15vw, 62px);
+    line-height:.9;
+    letter-spacing:-1.4px;
+    overflow-wrap:normal;
+  }
+  .hero-content > p { font-size:11px; line-height:1.7; }
+  .hero-actions { display:grid; grid-template-columns:1fr; gap:9px; margin-top:23px; }
+  .hero-actions .button { width:100%; min-height:43px; font-size:8px; }
+  .hero-foot { gap:8px; justify-content:space-between; margin-top:25px; }
+  .hero-foot span { font-size:6px; letter-spacing:.45px; white-space:nowrap; }
+  .hero-foot b { font-size:16px; margin-right:4px; }
+  .game-loop { left:14px; right:14px; bottom:18px; height:205px; }
+  .game-loop-label { height:34px; font-size:6px; padding:0 9px; }
+  .game-scene { width:170px; height:155px; padding:12px; }
+  .game-scene strong { font-size:19px; }
+  .content-section { padding:54px 0; }
+  .section-heading { margin-bottom:21px; gap:12px; }
+  .section-heading h2 { font-size:clamp(39px,11vw,46px); }
+  .section-heading > p { font-size:10px; line-height:1.65; }
+  .public-events-grid,
+  .roster-section .managed-content-grid {
+    width:100%;
+    max-width:100%;
+    grid-template-columns:minmax(0,1fr);
+    gap:14px;
+  }
+  .public-event-card, .managed-content-card { width:100%; min-width:0; }
+  .public-event-image { height:190px; }
+  .public-event-content { padding:15px; }
+  .public-event-content h3 { font-size:23px; }
+  .roster-section .managed-content-image.managed-content-photo {
+    height:310px;
+    min-height:0;
+  }
+  .roster-section .managed-content-copy { padding:17px; }
+  .crew-section .managed-content-grid,
+  .collab-section .managed-content-grid { width:100%; max-width:100%; }
+  .crew-section .managed-content-card,
+  .collab-section .managed-content-card {
+    width:100%;
+    grid-template-columns:minmax(0,1fr);
+    min-height:0;
+  }
+  .crew-section .managed-content-image.managed-content-photo,
+  .collab-section .managed-content-image.managed-content-photo {
+    width:100%;
+    height:auto;
+    min-height:0;
+    aspect-ratio:16 / 10;
+  }
+  .crew-section .managed-content-copy,
+  .collab-section .managed-content-copy { padding:19px 17px; }
+  .crew-section .managed-content-copy h3,
+  .collab-section .managed-content-copy h3 { font-size:30px; }
+  .join-banner { padding:26px 18px; }
+  .join-banner h2 { font-size:clamp(39px,11vw,46px); }
+  .site-footer { gap:12px; font-size:7px; overflow-wrap:anywhere; }
+  .register-layout { width:100%; gap:25px; padding:30px 0; }
+  .register-intro h1 { font-size:clamp(55px,15vw,68px); }
+  .register-intro > p { font-size:11px; }
+  .register-points { display:grid; grid-template-columns:1fr 1fr; gap:11px; }
+  .form-card, .success-card { width:100%; padding:20px 15px; }
+  .form-card h2, .success-card h2 { font-size:32px; }
+  .member-card-preview { min-height:230px; padding:17px; }
+  .member-card-name { font-size:21px; }
+  .member-card-id { font-size:22px; overflow-wrap:anywhere; }
+  .admin-content { padding:30px 0; }
+  .admin-stats { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .admin-stats > div { padding:10px 7px; }
+  .admin-stats span { font-size:6px; }
+  .admin-stats strong { font-size:24px; }
+  .member-table-wrap { width:100%; max-width:100%; }
+  .member-tools { width:100%; }
+}
+@media (max-width:340px) {
+  .home-shell, .register-shell, .admin-shell { padding-left:11px; padding-right:11px; }
+  .brand-name { font-size:13px; }
+  .header-actions .button { font-size:6px; padding:0 7px; }
+  .main-nav { gap:15px; }
+  .main-nav a { font-size:7px; }
+  .home-hero h1 { font-size:51px; }
+  .hero-foot span { font-size:5.5px; }
+  .game-loop { left:11px; right:11px; }
+}
