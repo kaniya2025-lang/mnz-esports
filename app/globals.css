@@ -230,3 +230,28 @@ textarea { min-height:88px; }
   .roster-section { padding:64px 18px; }
   .roster-section-video video { opacity:.56; }
 }
+
+
+/* Center the Top Players cards as a balanced group with equal side spacing. */
+.roster-section .managed-content-grid {
+  width:100%;
+  max-width:1160px;
+  margin:0 auto;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  justify-content:center;
+  gap:20px;
+}
+@media(max-width:1100px) {
+  .roster-section .managed-content-grid {
+    max-width:760px;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px;
+  }
+}
+@media(max-width:600px) {
+  .roster-section .managed-content-grid {
+    max-width:360px;
+    grid-template-columns:minmax(0,1fr);
+    gap:16px;
+  }
+}
