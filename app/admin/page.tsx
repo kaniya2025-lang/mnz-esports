@@ -13,14 +13,14 @@ type Member = {
 
 export default function AdminPage() {
   const [loggedIn,setLoggedIn]=useState(false);
-  const [members,setMembers]=useState<Member[]>([]); const [error,setError]=useState(""); const [busy,setBusy]=useState(false);
+  const [members,setMembers]=useState<Member[]>([]); const [error,setError]=useState("");
   const [search,setSearch]=useState(""); const [filter,setFilter]=useState("ALL");
   const loadMembers=useCallback(async()=>{
     const response=await fetch("/api/admin/members"); const data=await response.json();
     if(!response.ok) throw new Error(data.error||"Could not load members.");
     setMembers(data.members); setLoggedIn(true);
   },[]);
-  useEffect(()=>{ if(loggedIn) loadMembers().catch((err)=>setError(err.message)); },[loggedIn,loadMembers]);
+  useEffect(()=>{ loadMembers().catch((err)=>setError(err.message)); },[loadMembers]);
   
   async function updateStatus(member:Member){const next=member.membership_status==="ACTIVE"?"CANCELLED":"ACTIVE";const confirmText=next==="CANCELLED"?"Cancel this member's membership? Their record will be kept.":"Reactivate this membership?";if(!window.confirm(confirmText))return;setError("");try{const r=await fetch("/api/admin/members",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({memberId:member.member_id,status:next})});const d=await r.json();if(!r.ok)throw new Error(d.error);await loadMembers();}catch(e){setError(e instanceof Error?e.message:"Update failed.");}}
   async function logout(){await authClient.signOut();setLoggedIn(false);setMembers([]);}
