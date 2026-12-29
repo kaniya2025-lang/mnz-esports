@@ -23,7 +23,7 @@ export async function PATCH(request: Request) {
     const body = await request.json() as { memberId?: unknown; status?: unknown };
     const memberId = typeof body.memberId === "string" ? body.memberId.trim() : "";
     const status = body.status;
-    if (!/^MNZ-\\d{6,}$/.test(memberId) || (status !== "ACTIVE" && status !== "CANCELLED")) {
+    if (!/^MNZ-\d{6,}$/.test(memberId) || (status !== "ACTIVE" && status !== "CANCELLED")) {
       return NextResponse.json({ error: "Invalid member ID or membership status." }, { status: 400 });
     }
     const result = await getDbPool().query(
