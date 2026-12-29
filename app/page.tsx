@@ -4,10 +4,11 @@ import SiteShowcase from "@/app/components/site-showcase";
 import navStyles from "@/app/components/home-nav.module.css";
 
 const gameScenes = [
-  { title: "COMPETITIVE ARENA", game: "ESPORTS", image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=85" },
-  { title: "THE NEXT MATCH", game: "GAMING", image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=85" },
-  { title: "BUILT TO COMPETE", game: "COMMUNITY", image: "https://images.unsplash.com/photo-1547394765-185e1e68f34e?auto=format&fit=crop&w=900&q=85" },
-  { title: "PLAY AS ONE", game: "TEAMWORK", image: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=900&q=85" },
+  { id: "7723713795247541525", type: "photo", title: "MNZ MOMENTS", game: "FROM TIKTOK" },
+  { id: "7713243001325096244", type: "photo", title: "BEHIND THE SCENES", game: "FROM TIKTOK" },
+  { id: "7645317006450855189", type: "video", title: "THE GAME NEVER STOPS", game: "VIDEO" },
+  { id: "7641635377287073045", type: "photo", title: "COMMUNITY HIGHLIGHTS", game: "FROM TIKTOK" },
+  { id: "7640913277760834836", type: "video", title: "LIVE THE GAME", game: "VIDEO" },
 ];
 
 function Brand() {
@@ -32,7 +33,7 @@ export default function Home() {
 
       <section className="home-hero">
         <div className="hero-video-layer">
-          {heroVideo ? <video className="hero-video" autoPlay muted loop playsInline poster={gameScenes[0].image}><source src={heroVideo} /></video> : null}
+          {heroVideo ? <video className="hero-video" autoPlay muted loop playsInline poster="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=85"><source src={heroVideo} /></video> : null}
           <div className="hero-video-shade" />
         </div>
         <div className="hero-emblem-watermark" aria-hidden="true" />
@@ -43,9 +44,24 @@ export default function Home() {
           <div className="hero-actions"><Link className="button button-red" href="/register">JOIN THE COMMUNITY <span>↗</span></Link><a className="button button-ghost" href="#events">EXPLORE MNZ <span>↓</span></a></div>
           <div className="hero-foot"><span><b>01</b> COMPETE</span><span><b>02</b> CONNECT</span><span><b>03</b> LEVEL UP</span></div>
         </div>
-        <aside className="game-loop" aria-label="Gaming image showcase">
+        <aside className="game-loop" aria-label="MNZ TikTok posts showcase">
           <div className="game-loop-label"><span>INSIDE THE ARENA</span><i>LIVE THE GAME</i></div>
-          <div className="game-loop-track">{[...gameScenes, ...gameScenes].map((scene, index) => <article className="game-scene" key={index} style={{ backgroundImage: "linear-gradient(0deg,rgba(5,5,7,.9),transparent 72%),url(" + scene.image + ")" }}><span>{scene.game}</span><strong>{scene.title}</strong></article>)}</div>
+          <div className="game-loop-track">
+            {[...gameScenes, ...gameScenes].map((scene, index) => (
+              <article className="game-scene" key={`${scene.id}-${index}`}>
+                <iframe
+                  src={`https://www.tiktok.com/player/v1/${scene.id}?controls=1&autoplay=1&loop=1&force_muted=1`}
+                  title={`MNZ ESPORTS TikTok ${scene.type} post`}
+                  loading="lazy"
+                  allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                  allowFullScreen
+                />
+                <div className="game-scene-shade" />
+                <span>{scene.game}</span>
+                <strong>{scene.title}</strong>
+              </article>
+            ))}
+          </div>
         </aside>
         <div className="hero-scroll">SCROLL TO EXPLORE <span>↓</span></div>
       </section>
