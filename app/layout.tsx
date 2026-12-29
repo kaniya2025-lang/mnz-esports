@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, DM_Sans, Inter } from "next/font/google";
+import AccountIndicator from "@/app/components/account-indicator";
 import "./globals.css";
 import "./hero-title.css";
 
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <body className={`${barlowCondensed.variable} ${dmSans.variable} ${inter.variable}`}>
         {children}
+        <AccountIndicator />
       </body>
     </html>
   );
