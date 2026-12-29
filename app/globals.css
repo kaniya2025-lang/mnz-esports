@@ -1287,8 +1287,11 @@ img, video, iframe { max-width:100%; }
   text-decoration-color:#fff !important;
 }
 .brand-mark b,
-.brand-name,
-.brand-name strong {
+.brand-name {
   color:#fff !important;
   -webkit-text-fill-color:#fff !important;
+}
+.brand-name strong {
+  color:#ef233c !important;
+  -webkit-text-fill-color:#ef233c !important;
 }
