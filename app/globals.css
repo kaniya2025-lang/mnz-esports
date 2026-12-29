@@ -1385,3 +1385,5 @@ img, video, iframe { max-width:100%; }
 .member-detail-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:20px}
 .member-detail-actions .button{min-height:43px}
 @media(max-width:600px){.member-detail-backdrop{padding:10px;align-items:flex-end}.member-detail-panel{max-height:92vh;padding:20px 15px;border-radius:15px 15px 8px 8px}.member-detail-grid{grid-template-columns:minmax(0,1fr)}.member-detail-grid .member-detail-wide{grid-column:auto}.member-detail-actions{display:grid;grid-template-columns:1fr}.member-detail-actions .button{width:100%;min-height:48px}.member-detail-id>strong{font-size:19px}}
+
+@media(min-width:601px){.member-tools{grid-template-columns:minmax(220px,1fr) 190px auto auto}}
