@@ -47,19 +47,23 @@ export default function Home() {
         <aside className="game-loop" aria-label="MNZ TikTok posts showcase">
           <div className="game-loop-label"><span>INSIDE THE ARENA</span><i>LIVE THE GAME</i></div>
           <div className="game-loop-track">
-            {[...gameScenes, ...gameScenes].map((scene, index) => (
-              <article className="game-scene" key={`${scene.id}-${index}`}>
-                <iframe
-                  src={`https://www.tiktok.com/player/v1/${scene.id}?controls=1&autoplay=1&loop=1&force_muted=1`}
-                  title={`MNZ ESPORTS TikTok ${scene.type} post`}
-                  loading="lazy"
-                  allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-                  allowFullScreen
-                />
-                <div className="game-scene-shade" />
-                <span>{scene.game}</span>
-                <strong>{scene.title}</strong>
-              </article>
+            {[0, 1].map((setIndex) => (
+              <div className="game-loop-set" key={setIndex} aria-hidden={setIndex === 1}>
+                {gameScenes.map((scene) => (
+                  <article className="game-scene" key={`${setIndex}-${scene.id}`}>
+                    <iframe
+                      src={`https://www.tiktok.com/player/v1/${scene.id}?controls=1&autoplay=1&loop=1&force_muted=1`}
+                      title={`MNZ ESPORTS TikTok ${scene.type} post`}
+                      loading="eager"
+                      allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                      allowFullScreen
+                    />
+                    <div className="game-scene-shade" />
+                    <span>{scene.game}</span>
+                    <strong>{scene.title}</strong>
+                  </article>
+                ))}
+              </div>
             ))}
           </div>
         </aside>
