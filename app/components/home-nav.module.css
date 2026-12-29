@@ -29,11 +29,11 @@
   gap:9px;
   min-height:43px;
   padding:0 16px;
-  border:1px solid rgba(255,255,255,.8);
+  border:1px solid transparent;
   border-radius:999px;
-  background:#fff;
-  color:#252525;
-  box-shadow:0 5px 18px rgba(0,0,0,.2);
+  background:transparent;
+  color:#fff;
+  box-shadow:none;
   font-size:9px;
   font-weight:850;
   letter-spacing:1.1px;
@@ -43,20 +43,20 @@
 .login:focus,
 .login:focus-visible,
 .login:active {
-  background:#ef233c !important;
-  color:#fff !important;
-  -webkit-text-fill-color:#fff !important;
-  border-color:#ef233c !important;
+  background:transparent !important;
+  color:#ef5265 !important;
+  -webkit-text-fill-color:#ef5265 !important;
+  border-color:transparent !important;
   text-decoration:none !important;
-  box-shadow:0 7px 22px rgba(239,35,60,.32) !important;
+  box-shadow:none !important;
   transform:translateY(-1px);
   outline:none;
 }
-.login span,
-.login .arrow {
+.login span {
   color:#fff !important;
   -webkit-text-fill-color:#fff !important;
 }
+.login .arrow { display:none !important; }
 .login .google { filter:none !important; opacity:1 !important; }
 .login::after { display:none !important; }
 .google { width:17px; height:17px; flex:0 0 17px; }
