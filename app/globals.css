@@ -1309,3 +1309,52 @@ img, video, iframe { max-width:100%; }
   .game-scene { width:220px; height:200px; }
   @keyframes gameHorizontal { from { transform:translateX(0); } to { transform:translateX(-1160px); } }
 }
+
+
+/* LIVE THE GAME — seamless two-set marquee with no pixel-based restart jump. */
+.game-loop { isolation:isolate; }
+.game-loop-track {
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  width:100%;
+  animation:gameScrollSeamless 24s linear infinite;
+  will-change:transform;
+  backface-visibility:hidden;
+}
+.game-loop-set {
+  display:flex;
+  flex-direction:column;
+  flex:0 0 auto;
+  gap:12px;
+  padding-bottom:12px;
+}
+.game-loop-track .game-scene { flex:0 0 190px; }
+@keyframes gameScrollSeamless {
+  from { transform:translate3d(0,0,0); }
+  to { transform:translate3d(0,-50%,0); }
+}
+@media (max-width:1100px) {
+  .game-loop-track {
+    flex-direction:row;
+    width:max-content;
+    height:100%;
+    animation-name:gameHorizontalSeamless;
+  }
+  .game-loop-set {
+    flex-direction:row;
+    gap:12px;
+    padding:0 12px 0 0;
+  }
+  .game-loop-track .game-scene { flex:0 0 220px; }
+}
+@media (max-width:800px) {
+  .game-loop-track .game-scene { flex-basis:220px; }
+}
+@keyframes gameHorizontalSeamless {
+  from { transform:translate3d(0,0,0); }
+  to { transform:translate3d(-50%,0,0); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .game-loop-track { animation:none !important; }
+}
