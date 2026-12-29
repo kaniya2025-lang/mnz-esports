@@ -5,7 +5,7 @@ import { getDbPool } from "@/lib/db";
 export const runtime = "nodejs";
 
 export async function GET(request: Request) {
-  if (!isAdminRequest(request)) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  if (!(await isAdminRequest(request))) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   try {
     const result = await getDbPool().query(
       "SELECT member_id, igid, ign, full_name, email, whatsapp_number, age, gaming_experience, selected_game, registered_at, membership_status, status_updated_at FROM members ORDER BY registered_at DESC LIMIT 500",
@@ -18,7 +18,7 @@ export async function GET(request: Request) {
 }
 
 export async function PATCH(request: Request) {
-  if (!isAdminRequest(request)) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+  if (!(await isAdminRequest(request))) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   try {
     const body = await request.json() as { memberId?: unknown; status?: unknown };
     const memberId = typeof body.memberId === "string" ? body.memberId.trim() : "";
