@@ -20,7 +20,7 @@ export default function Home() {
       <header className="site-header">
         <Brand />
         <nav className="main-nav" aria-label="Main navigation">
-          <a href="#events">EVENTS</a><a href="#players">PLAYERS</a><a href="#crew">CREW</a><a href="#collabs">COLLABORATIONS</a>
+          <a href="#events">EVENTS</a><a href="#players">PLAYERS</a><a href="#crew">CREW</a><a href="#collabs">COLLABORATIONS</a><Link href="/login">LOGIN</Link>
         </nav>
       </header>
 
