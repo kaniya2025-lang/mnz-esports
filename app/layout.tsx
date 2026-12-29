@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, DM_Sans, Inter } from "next/font/google";
 import "./globals.css";
+import "./hero-title.css";
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],

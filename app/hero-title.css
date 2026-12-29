@@ -1,0 +1,43 @@
+/* Original MNZ ESPORTS hero typography: Times New Roman with outlined second line. */
+.home-hero .hero-title-wrap h1 {
+  font-family: "Times New Roman", Times, serif !important;
+  font-weight: 700 !important;
+  font-size: clamp(76px, 9.2vw, 136px) !important;
+  line-height: .88 !important;
+  letter-spacing: -2.2px !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  margin: 30px 0 !important;
+}
+.home-hero .hero-title-wrap h1 > span {
+  display: inline-block;
+  font-family: "Times New Roman", Times, serif !important;
+  font-weight: 700 !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 1.5px rgba(255,255,255,.96) !important;
+  paint-order: stroke fill;
+}
+@media (max-width: 800px) {
+  .home-hero .hero-title-wrap h1 {
+    font-size: clamp(64px, 13vw, 110px) !important;
+  }
+}
+@media (max-width: 600px) {
+  .home-hero .hero-title-wrap h1 {
+    font-size: clamp(49px, 14.8vw, 72px) !important;
+    line-height: .92 !important;
+    letter-spacing: -1.4px !important;
+  }
+}
+@media (max-width: 390px) {
+  .home-hero .hero-title-wrap h1 {
+    font-size: clamp(45px, 14.7vw, 59px) !important;
+    letter-spacing: -1.1px !important;
+  }
+}
+@media (max-width: 340px) {
+  .home-hero .hero-title-wrap h1 {
+    font-size: 48px !important;
+  }
+}
