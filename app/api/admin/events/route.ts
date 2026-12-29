@@ -15,14 +15,14 @@ function parse(body: EventInput) {
   return {title,game,description,date:parsedDate,registration:registration||null,image:image||null,status};
 }
 export async function GET(request: Request) {
-  if(!isAdminRequest(request)) return NextResponse.json({error:"Unauthorized."},{status:401});
+  if(!(await isAdminRequest(request))) return NextResponse.json({error:"Unauthorized."},{status:401});
   try {
     const result=await getDbPool().query("SELECT id,title,game_category,description,event_date,registration_url,image_url,status,created_at,updated_at FROM events ORDER BY created_at DESC");
     return NextResponse.json({events:result.rows});
   } catch(error) { console.error("MNZ admin events list failed:",error); return NextResponse.json({error:"Could not load events."},{status:500}); }
 }
 export async function POST(request: Request) {
-  if(!isAdminRequest(request)) return NextResponse.json({error:"Unauthorized."},{status:401});
+  if(!(await isAdminRequest(request))) return NextResponse.json({error:"Unauthorized."},{status:401});
   try {
     const input=parse(await request.json() as EventInput);
     const result=await getDbPool().query("INSERT INTO events(title,game_category,description,event_date,registration_url,image_url,status) VALUES($1,$2,$3,$4,$5,$6,$7) RETURNING *",[input.title,input.game,input.description,input.date,input.registration,input.image,input.status]);
@@ -30,7 +30,7 @@ export async function POST(request: Request) {
   } catch(error) { const message=error instanceof Error?error.message:"Could not create event."; return NextResponse.json({error:message},{status:400}); }
 }
 export async function PUT(request: Request) {
-  if(!isAdminRequest(request)) return NextResponse.json({error:"Unauthorized."},{status:401});
+  if(!(await isAdminRequest(request))) return NextResponse.json({error:"Unauthorized."},{status:401});
   try {
     const body=await request.json() as EventInput; const id=Number(body.id);
     if(!Number.isSafeInteger(id)||id<1) return NextResponse.json({error:"Invalid event."},{status:400});
@@ -41,7 +41,7 @@ export async function PUT(request: Request) {
   } catch(error) { const message=error instanceof Error?error.message:"Could not update event."; return NextResponse.json({error:message},{status:400}); }
 }
 export async function DELETE(request: Request) {
-  if(!isAdminRequest(request)) return NextResponse.json({error:"Unauthorized."},{status:401});
+  if(!(await isAdminRequest(request))) return NextResponse.json({error:"Unauthorized."},{status:401});
   try {
     const body=await request.json() as {id?:unknown}; const id=Number(body.id);
     if(!Number.isSafeInteger(id)||id<1) return NextResponse.json({error:"Invalid event."},{status:400});
