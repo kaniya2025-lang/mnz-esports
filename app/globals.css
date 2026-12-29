@@ -21,7 +21,7 @@
 /* Readability and layout refinement */
 :root { color-scheme: dark; }
 html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-body { font-family: Inter, "Segoe UI", Arial, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { font-family: var(--font-inter), "Segoe UI", Arial, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 .home-shell,.register-shell,.admin-shell { color:#f1f1f3; }
 .main-nav a,.nav-admin,.back-link,.button,.hero-foot span,.eyebrow,.red-label,.game-loop-label,.game-scene span,.hero-scroll,.site-footer,.form-kicker,.field-group label,.member-card-label,.member-card-details>span,.member-card-bottom>span,.admin-stats span,.member-table th { font-weight:600; }
 .brand-name,.section-heading h2,.crew-copy h2,.join-banner h2,.home-hero h1,.register-intro h1,.admin-heading h1,.admin-login-card h1,.event-copy h3,.collab-panel h3,.roster-info h3,.form-card h2,.success-card h2 { font-weight:750; letter-spacing:-.35px; }
