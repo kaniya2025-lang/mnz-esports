@@ -1280,3 +1280,15 @@ img, video, iframe { max-width:100%; }
     margin-top:154px;
   }
 }
+
+/* Brand wordmark color refinement: keep the M, MNZ and any underline white. */
+.brand,
+.brand:visited {
+  text-decoration-color:#fff !important;
+}
+.brand-mark b,
+.brand-name,
+.brand-name strong {
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
