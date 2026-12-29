@@ -1296,3 +1296,16 @@ img, video, iframe { max-width:100%; }
   color:#ef233c !important;
   -webkit-text-fill-color:#ef233c !important;
 }
+
+
+/* LIVE THE GAME — official TikTok post cards */
+.game-scene { position:relative; isolation:isolate; overflow:hidden; padding:16px; background:#08080a; }
+.game-scene iframe { position:absolute; inset:0; z-index:0; width:100%; height:100%; border:0; background:#08080a; }
+.game-scene-shade { position:absolute; z-index:1; inset:0; pointer-events:none; background:linear-gradient(0deg,rgba(5,5,7,.88),rgba(5,5,7,.08) 58%,rgba(5,5,7,.12)); }
+.game-scene span,.game-scene strong { position:relative; z-index:2; pointer-events:none; text-shadow:0 2px 8px #000; }
+.game-scene strong { font-size:21px; }
+@keyframes gameScroll { from { transform:translateY(0); } to { transform:translateY(-1010px); } }
+@media(max-width:800px) {
+  .game-scene { width:220px; height:200px; }
+  @keyframes gameHorizontal { from { transform:translateX(0); } to { transform:translateX(-1160px); } }
+}
