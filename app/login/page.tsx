@@ -28,7 +28,9 @@ export default function LoginPage() {
     setBusy(true);
     setError("");
     try {
-      await authClient.signIn.social({ provider: "google", callbackURL: "/" });
+      const requested = new URLSearchParams(window.location.search).get("redirectTo") || "/";
+      const callbackURL = requested.startsWith("/") && !requested.startsWith("//") ? requested : "/";
+      await authClient.signIn.social({ provider: "google", callbackURL });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Google sign-in could not be started.");
       setBusy(false);
