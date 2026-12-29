@@ -8,7 +8,7 @@ export async function GET(request: Request) {
   if (!(await isAdminRequest(request))) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   try {
     const result = await getDbPool().query(
-      "SELECT member_id, igid, ign, full_name, email, whatsapp_number, age, gaming_experience, selected_game, registered_at, membership_status, status_updated_at FROM members ORDER BY registered_at DESC LIMIT 500",
+      "SELECT member_id, igid, ign, full_name, email, whatsapp_number, age, gaming_experience, selected_game, additional_information, registered_at, membership_status, status_updated_at FROM members ORDER BY registered_at DESC",
     );
     return NextResponse.json({ members: result.rows });
   } catch (error) {
@@ -23,7 +23,7 @@ export async function PATCH(request: Request) {
     const body = await request.json() as { memberId?: unknown; status?: unknown };
     const memberId = typeof body.memberId === "string" ? body.memberId.trim() : "";
     const status = body.status;
-    if (!/^MNZ-\d{6,}$/.test(memberId) || (status !== "ACTIVE" && status !== "CANCELLED")) {
+    if (!/^MNZ-\\d{6,}$/.test(memberId) || (status !== "ACTIVE" && status !== "CANCELLED")) {
       return NextResponse.json({ error: "Invalid member ID or membership status." }, { status: 400 });
     }
     const result = await getDbPool().query(
