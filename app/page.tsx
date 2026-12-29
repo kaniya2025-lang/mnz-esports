@@ -12,7 +12,7 @@ const gameScenes = [
 ];
 
 function Brand() {
-  return <Link className="brand" href="/" aria-label="MNZ ESPORTS home"><span className="brand-mark"><b>M</b></span><span className="brand-name">MNZ <strong>ESPORTS</strong></span></Link>;
+  return <Link className="brand" href="/" aria-label="MNZ ESPORTS home"><span className="brand-mark"><img src="/WhatsApp%20Image%202026-12-28%20at%205.27.39%20PM.jpeg" alt="MNZ ESPORTS snake logo" /></span><span className="brand-name">MNZ <strong>ESPORTS</strong></span></Link>;
 }
 
 function GoogleMark() {
