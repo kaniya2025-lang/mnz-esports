@@ -1,5 +1,26 @@
 import type { Metadata } from "next";
+import { Barlow_Condensed, DM_Sans, Inter } from "next/font/google";
 import "./globals.css";
+
+const barlowCondensed = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-barlow-condensed",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export const viewport = { width: "device-width", initialScale: 1, maximumScale: 5 };
 
@@ -10,5 +31,11 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return (
+    <html lang="en">
+      <body className={`${barlowCondensed.variable} ${dmSans.variable} ${inter.variable}`}>
+        {children}
+      </body>
+    </html>
+  );
 }
